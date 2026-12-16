@@ -89,6 +89,8 @@ h2{font-size:26px;margin:8px 0 4px;line-height:1.1}
 .parea .opts{flex:0}
 .parea .opts.n3,.parea .opts.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
 [hidden]{display:none!important}
+.upd{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;background:var(--acc);color:#fff;font-weight:800;font-size:18px;border-radius:40px;padding:14px 24px;box-shadow:0 6px 0 rgba(0,0,0,.2);min-height:52px;white-space:nowrap}
+.ver{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
 .g5{background:#ff9f1c}.g6{background:#14b8a6}.g7{background:#e5484d}.g8{background:#6366f1}
 @keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
 @keyframes pulse{50%{transform:scale(1.06)}}
@@ -249,11 +251,13 @@ input[type=range]{width:100%;accent-color:var(--acc);height:44px}
     <label>Tốc độ đọc: <span id="rateV"></span></label><input type="range" id="rate" min="0.5" max="1.1" step="0.05">
     <div class="row" style="justify-content:flex-start;flex-wrap:wrap;margin-top:6px"><button class="btn ghost" id="testv">🔊 Thử giọng đọc</button><button class="btn ghost" id="reset">Xoá tiến độ</button></div>
     <p class="note" id="vnote"></p>
+    <div class="ver"><b>Phiên bản: <span id="appver"></span></b><button class="btn ghost" id="chkupd">Kiểm tra cập nhật</button><span class="note" id="updmsg"></span></div>
   </div>
 </section>
 
 <div class="gate" id="gate"><div class="panel"><h2>Dành cho bố mẹ</h2><p id="gq" style="font-size:26px;font-weight:800;margin:6px 0"></p><div class="chips" id="ga" style="justify-content:center"></div><p class="note"><button class="btn ghost" id="gx" style="margin-top:10px">Huỷ</button></p></div></div>
 <div class="confetti" id="conf"></div>
+<button class="upd" id="updbar" hidden>✨ Đã có bản mới – chạm để cập nhật</button>
 
 <script>
 {
@@ -611,6 +615,29 @@ $('ttype').addEventListener('keydown',e=>{if(e.key==='Enter')$('tsend').click()}
 renderTopics();stars();bubble(hi()+'What shall we play?');
 }
 </script>
-<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+<script>
+{
+const APP_VERSION='2 · 16/12/2026';
+const $=id=>document.getElementById(id);
+$('appver').textContent=APP_VERSION;
+let reg=null;
+const showBar=()=>{$('updbar').hidden=false};
+$('updbar').addEventListener('click',()=>location.reload());
+if('serviceWorker' in navigator){
+ const hadController=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController)showBar()});
+ addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>{reg=r}).catch(()=>{}));
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&reg)reg.update().catch(()=>{})});
+}
+$('chkupd').addEventListener('click',async()=>{
+ const m=$('updmsg');
+ if(!reg){m.textContent='Bản này không tự cập nhật (đang chạy trên web).';return}
+ if(!navigator.onLine){m.textContent='Cần có mạng để kiểm tra.';return}
+ m.textContent='Đang kiểm tra…';
+ try{await reg.update()}catch(e){m.textContent='Chưa kiểm tra được, thử lại sau.';return}
+ setTimeout(()=>{if($('updbar').hidden)m.textContent=(reg.installing||reg.waiting)?'Đang tải bản mới…':'Đang dùng bản mới nhất.'},4000);
+});
+}
+</script>
 </body>
 </html>
