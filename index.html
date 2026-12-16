@@ -89,6 +89,18 @@ h2{font-size:26px;margin:8px 0 4px;line-height:1.1}
 .parea .opts{flex:0}
 .parea .opts.n3,.parea .opts.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
 [hidden]{display:none!important}
+.g9{background:#0891b2}
+textarea{font:inherit;font-size:22px;line-height:1.35;border-radius:18px;border:3px solid var(--line);padding:12px 14px;background:var(--card);color:var(--ink);width:100%;resize:vertical;min-height:96px}
+.sbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.sbtns .say{font-size:19px;padding:10px 18px;min-height:54px}
+.sbtns .say.alt{background:var(--sky)}
+.words{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:10px}
+.wd{background:var(--card);border-radius:14px;padding:6px 14px;font-size:clamp(22px,5vw,32px);font-weight:800;box-shadow:0 4px 0 var(--line);min-height:48px}
+.wd.on{background:var(--acc);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.slist{display:grid;gap:8px}
+.srow{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:8px 12px;box-shadow:0 3px 0 var(--line)}
+.srow .st{flex:1;text-align:left;font-weight:700;font-size:18px;min-height:44px;display:flex;align-items:center;gap:10px}
+.srow .tag{font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap}
 .upd{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;background:var(--acc);color:#fff;font-weight:800;font-size:18px;border-radius:40px;padding:14px 24px;box-shadow:0 6px 0 rgba(0,0,0,.2);min-height:52px;white-space:nowrap}
 .ver{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
 .g5{background:#ff9f1c}.g6{background:#14b8a6}.g7{background:#e5484d}.g8{background:#6366f1}
@@ -169,6 +181,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:44px}
     <button class="game g1" data-go="learn"><span class="ic emo">👀</span><span>Xem &amp; Nghe<br><small>Chạm thẻ để nghe từ</small></span></button>
     <button class="game g2" data-go="quiz"><span class="ic emo">👂</span><span>Nghe &amp; Chọn<br><small>Câu hỏi tự đổi mỗi lượt</small></span></button>
     <button class="game g3" data-go="match"><span class="ic emo">🃏</span><span>Lật thẻ nhớ<br><small>Tìm 2 thẻ giống nhau, tới 10 cặp</small></span></button>
+    <button class="game g9" data-go="sayit"><span class="ic emo">⌨️</span><span>Gõ câu &amp; nghe<br><small>Bố mẹ gõ, cô Mây đọc</small></span></button>
     <button class="game g5" data-go="balloon"><span class="ic emo">🎈</span><span>Bắn bóng bay<br><small>Chạm đúng quả bóng cô gọi</small></span></button>
     <button class="game g6" data-go="missing"><span class="ic emo">🙈</span><span>Cái gì biến mất?<br><small>Nhớ hình, tìm hình bị giấu</small></span></button>
     <button class="game g7" data-go="count"><span class="ic emo">🔢</span><span>Đếm số<br><small>How many? Đếm cùng cô</small></span></button>
@@ -223,6 +236,17 @@ input[type=range]{width:100%;accent-color:var(--acc);height:44px}
   <div class="row"><button class="mic" id="mic" aria-label="Bấm để nói">🎤</button></div>
   <p class="note" id="tnote" style="text-align:center;margin:0">Bấm 🎤 rồi nói, nói xong bấm lần nữa.</p>
   <div class="add" style="grid-template-columns:minmax(0,1fr) auto"><input type="text" id="ttype" placeholder="Bố mẹ gõ thay bé (nếu micro không dùng được)"><button class="btn" id="tsend">Gửi</button></div>
+</section>
+
+<section class="view" id="sayv">
+  <div class="top"><button class="round" data-home aria-label="Về trang chính">🏠</button><h2>Gõ câu &amp; nghe</h2><span></span></div>
+  <div class="tch"></div>
+  <textarea id="stext" maxlength="200" placeholder="Gõ câu tiếng Anh, ví dụ: Good morning, Mommy!" autocapitalize="sentences" spellcheck="true"></textarea>
+  <div class="sbtns"><button class="say" id="sread">🔊 Đọc</button><button class="say alt" id="sslow">🐢 Đọc chậm</button><button class="say alt" id="sword">👆 Từng từ</button><button class="say" id="sturn">🗣️ Bé nói theo</button><button class="say alt" id="ssave">⭐ Lưu câu</button></div>
+  <div class="words" id="swords"></div>
+  <p class="note" id="snote" style="text-align:center;margin:0">Chạm vào một từ để nghe riêng từ đó.</p>
+  <h2>Câu đã lưu &amp; câu mẫu</h2>
+  <div class="slist" id="slist"></div>
 </section>
 
 <section class="view" id="parentv">
@@ -349,7 +373,7 @@ function renderTopics(){
 $('topics').addEventListener('click',e=>{const b=e.target.closest('[data-tp]');if(!b)return;const id=b.dataset.tp;
  if(id==='*')S.active=[];else S.active=S.active.includes(id)?S.active.filter(x=>x!==id):[...S.active,id];
  save();renderTopics()});
-document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>({learn:startLearn,quiz:startQuiz,match:startMatch,talk:startTalk,balloon:()=>startGame('balloon'),missing:()=>startGame('missing'),count:()=>startGame('count'),odd:()=>startGame('odd')})[b.dataset.go]()));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>({learn:startLearn,quiz:startQuiz,match:startMatch,talk:startTalk,balloon:()=>startGame('balloon'),missing:()=>startGame('missing'),count:()=>startGame('count'),odd:()=>startGame('odd'),sayit:startSay})[b.dataset.go]()));
 document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>{try{speechSynthesis.cancel()}catch(e){}stopTalk();talking(false);renderTopics();stars();show('home');bubble(hi()+'What shall we play?')}));
 
 /* learn */
@@ -612,12 +636,44 @@ function stopTalk(){try{if(TK.listening){TK.wantSend=false;cap.d.stop()}cap.t&&c
 $('tsend').addEventListener('click',()=>{const v=$('ttype').value.trim();if(!v||TK.busy)return;$('ttype').value='';send(v)});
 $('ttype').addEventListener('keydown',e=>{if(e.key==='Enter')$('tsend').click()});
 
+/* type a sentence and listen */
+const SAMPLES=['Good morning!','Good night. Sweet dreams!','How are you? I am fine, thank you.','What is your name? My name is Bin.','I love you, Mommy.','I love you, Daddy.','Thank you!','You are welcome.','Please give me some water.','I am hungry.','Wash your hands, please.','Brush your teeth.','Time to sleep.',"Let's go to school!",'Look! A big red bus.','What color is it? It is blue.','How many apples? Three apples.','Can you help me, please?','I am sorry.','Bye bye! See you later!'];
+let SV={tok:0};
+const cleanW=w=>w.replace(/[^A-Za-z0-9'’-]/g,'');
+function sText(){return $('stext').value.replace(/\s+/g,' ').trim().slice(0,200)}
+function renderWords(t){const ws=t?t.split(' '):[];$('swords').innerHTML=ws.map((w,i)=>`<button class="wd" data-k="${i}">${esc(w)}</button>`).join('');$('snote').hidden=!ws.length}
+function speakCB(txt,rate,cb){
+ let done=false;const fin=()=>{if(done)return;done=true;talking(false);cb&&cb()};
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='en-US';if(voice)u.voice=voice;u.rate=rate||S.set.rate;u.pitch=1.15;
+  u.onstart=()=>talking(true);u.onend=u.onerror=fin;speechSynthesis.speak(u);talking(true);
+  setTimeout(fin,1500+txt.length*130/(rate||S.set.rate))}catch(e){setTimeout(fin,600)}
+}
+function hl(i){document.querySelectorAll('#swords .wd').forEach((b,k)=>b.classList.toggle('on',k===i))}
+function needText(){const t=sText();if(!t){bubble('Gõ một câu tiếng Anh vào ô trên nhé.');$('stext').focus();return ''}renderWords(t);return t}
+function startSay(){show('sayv');renderList();renderWords(sText());bubble('Type a sentence. I will read it for you!')}
+function renderList(){
+ const saved=(S.saved||[]);
+ $('slist').innerHTML=saved.map((t,i)=>`<div class="srow"><button class="st" data-t="${esc(t)}">🔊 ${esc(t)}</button><span class="tag">đã lưu</span><button class="chip" data-sdel="${i}" aria-label="Xoá câu">✕</button></div>`).join('')+
+  SAMPLES.filter(t=>!saved.includes(t)).map(t=>`<div class="srow"><button class="st" data-t="${esc(t)}">🔊 ${esc(t)}</button><span class="tag">mẫu</span></div>`).join('');
+}
+$('stext').addEventListener('input',()=>{SV.tok++;renderWords(sText())});
+$('sread').addEventListener('click',()=>{const t=needText();if(!t)return;SV.tok++;hl(-1);bubble(t);speakCB(t)});
+$('sslow').addEventListener('click',()=>{const t=needText();if(!t)return;SV.tok++;hl(-1);bubble(t);speakCB(t,0.55)});
+$('sword').addEventListener('click',()=>{const t=needText();if(!t)return;const tok=++SV.tok;const ws=t.split(' ');bubble(t);
+ const step=i=>{if(tok!==SV.tok)return;if(i>=ws.length){hl(-1);return}const w=cleanW(ws[i]);hl(i);if(!w)return step(i+1);speakCB(w,0.7,()=>setTimeout(()=>step(i+1),250))};step(0)});
+$('sturn').addEventListener('click',()=>{const t=needText();if(!t)return;const tok=++SV.tok;hl(-1);bubble(t);
+ speakCB(t,Math.min(S.set.rate,0.75),()=>{if(tok!==SV.tok)return;setTimeout(()=>{if(tok!==SV.tok)return;bubble('Your turn! 🗣️');speakCB('Your turn! Say it with me.')},400)})});
+$('ssave').addEventListener('click',()=>{const t=needText();if(!t)return;S.saved=S.saved||[];if(!S.saved.includes(t)){S.saved.unshift(t);S.saved=S.saved.slice(0,50);save()}renderList();bubble('Đã lưu câu: '+t)});
+$('swords').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;SV.tok++;const w=cleanW(b.textContent);hl(+b.dataset.k);if(w)speakCB(w,0.7,()=>hl(-1))});
+$('slist').addEventListener('click',e=>{const d=e.target.closest('[data-sdel]');if(d){S.saved.splice(+d.dataset.sdel,1);save();renderList();return}
+ const b=e.target.closest('[data-t]');if(!b)return;$('stext').value=b.dataset.t;SV.tok++;renderWords(b.dataset.t);hl(-1);bubble(b.dataset.t);speakCB(b.dataset.t);window.scrollTo({top:0,behavior:'smooth'})});
+
 renderTopics();stars();bubble(hi()+'What shall we play?');
 }
 </script>
 <script>
 {
-const APP_VERSION='2 · 16/12/2026';
+const APP_VERSION='3 · 16/12/2026';
 const $=id=>document.getElementById(id);
 $('appver').textContent=APP_VERSION;
 let reg=null;
