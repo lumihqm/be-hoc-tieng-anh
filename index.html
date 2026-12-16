@@ -89,7 +89,7 @@ h2{font-size:26px;margin:8px 0 4px;line-height:1.1}
 .parea .opts{flex:0}
 .parea .opts.n3,.parea .opts.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
 [hidden]{display:none!important}
-.g9{background:#0891b2}
+.g10{background:#0891b2}
 textarea{font:inherit;font-size:22px;line-height:1.35;border-radius:18px;border:3px solid var(--line);padding:12px 14px;background:var(--card);color:var(--ink);width:100%;resize:vertical;min-height:96px}
 .sbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .sbtns .say{font-size:19px;padding:10px 18px;min-height:54px}
@@ -169,6 +169,33 @@ input[type=range]{width:100%;accent-color:var(--acc);height:44px}
 .g4{background:var(--ok)}
 .games{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
 @media(max-width:600px){.games{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.game{min-height:118px;font-size:18px;gap:4px;padding:12px 6px;text-align:center}.game .ic{font-size:44px}.game small{display:none}.add{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.opts.n3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* typing dictation */
+.g9{background:#db2777}
+.tyhead{flex-wrap:wrap}
+.ycount{font-weight:800;font-size:22px;white-space:nowrap}.ycount span{color:var(--muted);font-size:17px}
+.ytime{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ymeta{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ring{width:66px;height:66px;border-radius:50%;background:var(--card);box-shadow:0 4px 0 var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.ring b{font-size:20px}.ring small{font-size:9px;font-weight:700;color:var(--muted);margin-top:3px}
+.ring.cb{background:var(--sky);color:#fff}.ring.cb small{color:#fff}
+.tycard{position:relative;flex:1;background:var(--card);border-radius:32px;box-shadow:0 8px 0 var(--line);min-height:44vh;padding:28px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center}
+.tycard.ok{box-shadow:0 8px 0 var(--ok);outline:4px solid var(--ok)}
+.tyvi{font-size:clamp(24px,5vw,40px);font-weight:700;line-height:1.2;text-wrap:balance}
+.tyline{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 16px;font-size:clamp(26px,5.6vw,46px);font-weight:700;line-height:1.25;color:var(--sky)}
+.twr{display:inline-flex;align-items:flex-end}
+.tw{display:inline-flex;align-items:center;min-width:calc(var(--n)*.58em + 6px);border-bottom:3px solid var(--line);padding:0 3px;white-space:pre;min-height:1.3em}
+.tw.cur{border-color:var(--sky)}.tw.ok{border-color:var(--ok);color:var(--ok)}
+.tw .b{color:#e5484d}.tw .g{color:var(--muted);opacity:.55}.tw.x{border-color:#e5484d;color:#e5484d}
+.caret{display:inline-block;width:3px;height:1em;background:var(--ink);margin:0 1px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.tyin{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0;background:transparent;color:transparent;caret-color:transparent;cursor:text;user-select:text;-webkit-user-select:text}
+.ydone{color:var(--muted);font-size:18px;min-height:27px}
+.keys{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.kb{display:flex;align-items:center;gap:6px;background:var(--card);border-radius:16px;padding:8px 14px;box-shadow:0 4px 0 var(--line);font-weight:700;min-height:50px}
+.kb.go{background:var(--acc);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+kbd{font:inherit;font-size:13px;border:1.5px solid currentColor;border-radius:7px;padding:0 6px;opacity:.7}
+@media(hover:none){kbd{display:none}}
+.shake{animation:shake .4s}
 </style>
 </head>
 <body>
@@ -181,7 +208,8 @@ input[type=range]{width:100%;accent-color:var(--acc);height:44px}
     <button class="game g1" data-go="learn"><span class="ic emo">👀</span><span>Xem &amp; Nghe<br><small>Chạm thẻ để nghe từ</small></span></button>
     <button class="game g2" data-go="quiz"><span class="ic emo">👂</span><span>Nghe &amp; Chọn<br><small>Câu hỏi tự đổi mỗi lượt</small></span></button>
     <button class="game g3" data-go="match"><span class="ic emo">🃏</span><span>Lật thẻ nhớ<br><small>Tìm 2 thẻ giống nhau, tới 10 cặp</small></span></button>
-    <button class="game g9" data-go="sayit"><span class="ic emo">⌨️</span><span>Gõ câu &amp; nghe<br><small>Bố mẹ gõ, cô Mây đọc</small></span></button>
+    <button class="game g9" data-go="type"><span class="ic emo">⌨️</span><span>Gõ câu nghe-viết<br><small>Nghe tiếng Anh, gõ lại cho đúng</small></span></button>
+    <button class="game g10" data-go="sayit"><span class="ic emo">🗣️</span><span>Gõ câu &amp; nghe<br><small>Bố mẹ gõ, cô Mây đọc</small></span></button>
     <button class="game g5" data-go="balloon"><span class="ic emo">🎈</span><span>Bắn bóng bay<br><small>Chạm đúng quả bóng cô gọi</small></span></button>
     <button class="game g6" data-go="missing"><span class="ic emo">🙈</span><span>Cái gì biến mất?<br><small>Nhớ hình, tìm hình bị giấu</small></span></button>
     <button class="game g7" data-go="count"><span class="ic emo">🔢</span><span>Đếm số<br><small>How many? Đếm cùng cô</small></span></button>
@@ -236,6 +264,40 @@ input[type=range]{width:100%;accent-color:var(--acc);height:44px}
   <div class="row"><button class="mic" id="mic" aria-label="Bấm để nói">🎤</button></div>
   <p class="note" id="tnote" style="text-align:center;margin:0">Bấm 🎤 rồi nói, nói xong bấm lần nữa.</p>
   <div class="add" style="grid-template-columns:minmax(0,1fr) auto"><input type="text" id="ttype" placeholder="Bố mẹ gõ thay bé (nếu micro không dùng được)"><button class="btn" id="tsend">Gửi</button></div>
+</section>
+
+<section class="view" id="type">
+  <div class="top tyhead">
+    <button class="round" data-home aria-label="Về trang chính">🏠</button>
+    <button class="round" id="yopt" aria-label="Tuỳ chọn chủ đề, độ khó">☰</button>
+    <div class="ycount"><b id="yn">Câu 1</b><span id="ylen"> / 20</span></div>
+    <div class="bar"><i id="ybar"></i></div>
+    <div class="ytime">⏱ <span id="ytime">0:00</span></div>
+  </div>
+  <div class="panel" id="ypanel" hidden>
+    <label>Chủ đề (chọn được nhiều)</label><div class="chips" id="ytopics"></div>
+    <label>Độ khó</label><div class="chips" id="ylvl"></div>
+    <label>Cách luyện</label><div class="chips" id="ymode"></div>
+    <label>Số câu mỗi lượt</label><div class="chips" id="ylens"></div>
+    <div class="row" style="justify-content:flex-start;flex-wrap:wrap;margin-top:12px"><button class="btn" id="ygo">▶ Bắt đầu lượt mới</button><button class="btn ghost" id="yai" hidden>✨ Thêm 10 câu mới bằng AI</button></div>
+    <p class="note" id="yaimsg"></p>
+    <p class="note">Nếu máy đang bật bộ gõ tiếng Việt (Unikey, EVKey…), hãy chuyển sang gõ tiếng Anh (E) để chữ không bị biến thành có dấu.</p>
+  </div>
+  <div class="ymeta"><span class="sub" id="ytag"></span><div class="row"><div class="ring cb"><b id="ycombo">0</b><small>COMBO</small></div><div class="ring"><b id="yacc">100%</b><small>CHÍNH XÁC</small></div></div></div>
+  <div class="tycard" id="ycard">
+    <div class="tyvi" id="yvi"></div>
+    <div class="tyline" id="yline"></div>
+    <div class="ydone" id="ydone"></div>
+    <input class="tyin" id="yin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Gõ câu tiếng Anh vừa nghe">
+  </div>
+  <div class="keys">
+    <button class="kb" id="ksay"><kbd>Ctrl</kbd>🔊 Phát âm</button>
+    <button class="kb" id="kslow">🐢 Nghe chậm</button>
+    <button class="kb" id="khint"><kbd>Tab</kbd>💡 Gợi ý</button>
+    <button class="kb" id="krev"><kbd>Alt</kbd>👁 Hiện đáp án</button>
+    <button class="kb" id="kre"><kbd>Ctrl</kbd><kbd>Alt</kbd>↺ Làm lại</button>
+    <button class="kb go" id="knext"><kbd>Enter</kbd><span id="knt">Bỏ qua ›</span></button>
+  </div>
 </section>
 
 <section class="view" id="sayv">
@@ -316,7 +378,7 @@ const T=[
  {id:'fantasy',vi:'Khủng long & cổ tích',ic:'🦕',w:[['dinosaur','🦕','khủng long'],['T-rex','🦖','khủng long bạo chúa'],['unicorn','🦄','kỳ lân'],['dragon','🐉','con rồng'],['fairy','🧚','nàng tiên'],['mermaid','🧜‍♀️','nàng tiên cá'],['wizard','🧙','phù thủy'],['prince','🤴','hoàng tử'],['princess','👸','công chúa'],['crown','👑','vương miện']]}
 ];
 const KEY='behoc_v1';
-let S={box:{},stars:0,custom:[],active:[],set:{choices:3,qlen:10,pairs:10,showText:1,rate:0.8,name:'',talkMax:10}};
+let S={box:{},stars:0,custom:[],active:[],ty:{},tySel:[],tyAI:[],set:{choices:3,qlen:10,pairs:10,showText:1,rate:0.8,name:'',talkMax:10,tyLvl:0,tyMode:'both',tyLen:20}};
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r){S={...S,...r,set:{...S.set,...(r.set||{})}}}}catch(e){}
 if(!S.mig2){S.set.pairs=10;S.mig2=1}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -373,8 +435,8 @@ function renderTopics(){
 $('topics').addEventListener('click',e=>{const b=e.target.closest('[data-tp]');if(!b)return;const id=b.dataset.tp;
  if(id==='*')S.active=[];else S.active=S.active.includes(id)?S.active.filter(x=>x!==id):[...S.active,id];
  save();renderTopics()});
-document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>({learn:startLearn,quiz:startQuiz,match:startMatch,talk:startTalk,balloon:()=>startGame('balloon'),missing:()=>startGame('missing'),count:()=>startGame('count'),odd:()=>startGame('odd'),sayit:startSay})[b.dataset.go]()));
-document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>{try{speechSynthesis.cancel()}catch(e){}stopTalk();talking(false);renderTopics();stars();show('home');bubble(hi()+'What shall we play?')}));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>({learn:startLearn,quiz:startQuiz,match:startMatch,talk:startTalk,balloon:()=>startGame('balloon'),missing:()=>startGame('missing'),count:()=>startGame('count'),odd:()=>startGame('odd'),type:startType,sayit:startSay})[b.dataset.go]()));
+document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>{try{speechSynthesis.cancel()}catch(e){}stopTalk();tyStop();talking(false);renderTopics();stars();show('home');bubble(hi()+'What shall we play?')}));
 
 /* learn */
 let L={list:[],i:0};
@@ -635,6 +697,158 @@ $('mic').addEventListener('click',()=>{
 function stopTalk(){try{if(TK.listening){TK.wantSend=false;cap.d.stop()}cap.t&&cap.t.stop()}catch(e){}}
 $('tsend').addEventListener('click',()=>{const v=$('ttype').value.trim();if(!v||TK.busy)return;$('ttype').value='';send(v)});
 $('ttype').addEventListener('keydown',e=>{if(e.key==='Enter')$('tsend').click()});
+
+/* ===== Gõ câu nghe-viết: nghe tiếng Anh, xem tiếng Việt, gõ lại ===== */
+const VN=['không','một','hai','ba','bốn','năm','sáu','bảy','tám','chín','mười','mười một','mười hai','mười ba','mười bốn','mười lăm','mười sáu','mười bảy','mười tám','mười chín','hai mươi'];
+const vc=s=>String(s).split('/')[0].trim();
+const up1=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const BK=[
+ {id:'greet',vi:'Chào hỏi',ic:'👋',s:[['Hello!','Xin chào!'],['Good morning.','Chào buổi sáng.'],['Good night.','Chúc ngủ ngon.'],['How are you?','Bạn có khỏe không?'],['I am fine, thank you.','Tôi khỏe, cảm ơn.'],['What is your name?','Bạn tên là gì?'],['My name is Lan.','Tên tôi là Lan.'],['Nice to meet you.','Rất vui được gặp bạn.'],['See you later.','Hẹn gặp lại sau.'],['Goodbye!','Tạm biệt!'],['Thank you very much.','Cảm ơn rất nhiều.'],['You are welcome.','Không có gì.'],['I am sorry.','Tôi xin lỗi.'],['Excuse me.','Xin lỗi, cho tôi hỏi.'],['How old are you?','Bạn bao nhiêu tuổi?'],['Where are you from?','Bạn đến từ đâu?'],['I am from Vietnam.','Tôi đến từ Việt Nam.'],['Have a nice day!','Chúc một ngày tốt lành!'],['This is my friend.','Đây là bạn của tôi.'],['Happy birthday!','Chúc mừng sinh nhật!']]},
+ {id:'daily',vi:'Hằng ngày',ic:'🌅',s:[['I wake up at six.','Tôi thức dậy lúc sáu giờ.'],['I brush my teeth.','Tôi đánh răng.'],['I wash my face.','Tôi rửa mặt.'],['I eat breakfast.','Tôi ăn sáng.'],['I go to school.','Tôi đi học.'],['I go to work.','Tôi đi làm.'],['I go to bed at nine.','Tôi đi ngủ lúc chín giờ.'],['I take a bath.','Tôi đi tắm.'],['I read a book.','Tôi đọc sách.'],['I watch TV.','Tôi xem ti vi.'],['I play with my friends.','Tôi chơi với các bạn của tôi.'],['I walk with my dog.','Tôi đi dạo với con chó của tôi.'],['I help my mother.','Tôi giúp mẹ tôi.'],['I do my homework.','Tôi làm bài tập về nhà.'],['We have dinner together.','Chúng tôi ăn tối cùng nhau.'],['I drink a glass of water.','Tôi uống một cốc nước.'],['It is time for lunch.','Đến giờ ăn trưa rồi.'],['I wash my hands.','Tôi rửa tay.'],['I clean my room.','Tôi dọn phòng của tôi.'],['I cook dinner.','Tôi nấu bữa tối.']]},
+ {id:'qa',vi:'Hỏi đáp',ic:'❓',s:[['What is this?','Đây là cái gì?'],['It is a pen.','Nó là một cái bút.'],['What color is it?','Nó màu gì?'],['How many apples are there?','Có bao nhiêu quả táo?'],['Do you like milk?','Bạn có thích sữa không?'],['Yes, I do.','Có, tôi thích.'],["No, I don't.",'Không, tôi không thích.'],['Can you help me?','Bạn có thể giúp tôi không?'],['What time is it?','Mấy giờ rồi?'],["It is ten o'clock.",'Bây giờ là mười giờ.'],['Where do you live?','Bạn sống ở đâu?'],['I live in Dong Hoi.','Tôi sống ở Đồng Hới.'],['What do you want?','Bạn muốn gì?'],['Who is she?','Cô ấy là ai?'],['She is my teacher.','Cô ấy là giáo viên của tôi.'],['Can I go out?','Tôi có thể ra ngoài không?'],['Can you swim?','Bạn có biết bơi không?'],["I don't know.",'Tôi không biết.'],['What are you doing?','Bạn đang làm gì?'],['Where is my bag?','Cặp sách của tôi đâu?']]},
+ {id:'weather',vi:'Thời tiết & thời gian',ic:'🌦️',s:[['It is sunny today.','Hôm nay trời nắng.'],['It is raining.','Trời đang mưa.'],['It is very hot.','Trời rất nóng.'],['It is cold in winter.','Mùa đông trời lạnh.'],['Today is Monday.','Hôm nay là thứ Hai.'],['Tomorrow is Sunday.','Ngày mai là Chủ nhật.'],['I like summer.','Tôi thích mùa hè.'],['The sky is blue.','Bầu trời màu xanh.'],['It is windy outside.','Bên ngoài trời có gió.'],['My birthday is in May.','Sinh nhật tôi vào tháng Năm.'],['See you on Friday.','Hẹn gặp bạn vào thứ Sáu.'],['What day is it today?','Hôm nay là thứ mấy?'],['It is cloudy.','Trời nhiều mây.'],['I go to the beach in summer.','Mùa hè tôi đi biển.']]},
+ {id:'class2',vi:'Ở lớp học',ic:'🧑‍🏫',s:[['Open your book.','Mở sách ra.'],['Close the door, please.','Làm ơn đóng cửa lại.'],['Sit down, please.','Mời ngồi xuống.'],['Stand up.','Đứng lên.'],['Listen to me.','Hãy nghe tôi nói.'],['Look at the board.','Nhìn lên bảng.'],['Can I have a pencil?','Cho tôi xin một cây bút chì được không?'],['I have a question.','Tôi có một câu hỏi.'],["Let's sing a song.",'Chúng ta cùng hát một bài nhé.'],['Be quiet, please.','Làm ơn giữ trật tự.'],['Raise your hand.','Giơ tay lên.'],['Good job!','Làm tốt lắm!'],['Please say it again.','Làm ơn nói lại lần nữa.'],['How do you spell it?','Từ đó đánh vần thế nào?']]},
+ {id:'shop',vi:'Mua sắm & đi lại',ic:'🛍️',s:[['How much is it?','Cái này bao nhiêu tiền?'],['It is too expensive.','Nó đắt quá.'],['I want to buy a shirt.','Tôi muốn mua một cái áo.'],['Can I try it on?','Tôi mặc thử được không?'],['I will take it.','Tôi sẽ lấy cái này.'],['Do you have a bag?','Bạn có túi không?'],['Where is the bathroom?','Nhà vệ sinh ở đâu?'],['Turn left.','Rẽ trái.'],['Turn right.','Rẽ phải.'],['Go straight.','Đi thẳng.'],['It is near here.','Nó ở gần đây.'],['I am lost.','Tôi bị lạc.'],["Let's take a taxi.",'Chúng ta đi taxi nhé.'],['The shop is open.','Cửa hàng đang mở cửa.']]}
+];
+const BKID=new Set(BK.map(b=>b.id));
+const FOODT=new Set(['fruits','veggies','food']),ANIT=new Set(['animals','wild','sea','insects']);
+const RIDE=new Set(['car','bus','train','bike','motorbike','taxi','scooter','boat']);
+const IRR2={...IRR,leaf:'leaves','red leaf':'red leaves',wolf:'wolves',sheep:'sheep',deer:'deer',tomato:'tomatoes',potato:'potatoes','sweet potato':'sweet potatoes',mango:'mangoes',volcano:'volcanoes',shrimp:'shrimp',squid:'squid'};
+const pl2=w=>IRR2[w]||(/[^aeiou]y$/.test(w)?w.slice(0,-1)+'ies':/(s|sh|ch|x|z)$/.test(w)?w+'es':w+'s');
+const an=w=>(/^[aeiou]/i.test(w)?'an ':'a ')+w;
+function tyGen(w){
+ const en=w.en,v=vc(w.vi),t=w.t,o=[[en,w.vi,1]];
+ const P=(e,x)=>o.push([e,x,2]),Z=(e,x)=>o.push([e,x,3]);
+ if(t==='colors'){P(an(en)+' ball','một quả bóng '+v);P('my '+en+' car','chiếc ô tô '+v+' của tôi');Z('I like '+en+'.','Tôi thích '+v+'.');Z('My bag is '+en+'.','Cặp sách của tôi '+v+'.');Z('It is '+en+'.','Nó '+v+'.')}
+ else if(t==='numbers'){const n=w.n;P(n===1?'one cat':en+' cats',VN[n]+' con mèo');P(n===1?'one book':en+' books',VN[n]+' quyển sách');if(n<=15)Z('I am '+en+(n===1?' year old.':' years old.'),'Tôi '+VN[n]+' tuổi.');Z('I have '+en+(n===1?' pen.':' pens.'),'Tôi có '+VN[n]+' cái bút.')}
+ else if(t==='feelings'){if(!['laughing','thinking'].includes(en))P('very '+en,'rất '+v);Z('I am '+en+'.','Tôi '+v+'.');Z('Are you '+en+'?','Bạn có '+v+' không?');Z('She is '+en+'.','Cô ấy '+v+'.');Z('We are '+en+'.','Chúng tôi '+v+'.')}
+ else if(t==='actions'){P('we are '+en,'chúng tôi '+v);Z('I am '+en+'.','Tôi '+v+'.');Z('He is '+en+'.','Anh ấy '+v+'.');Z('They are '+en+'.','Họ '+v+'.');Z('Are you '+en+'?','Bạn '+v+' à?')}
+ else if(t==='jobs'){const a=an(en);P('a good '+en,'một '+v+' giỏi');Z('I am '+a+'.','Tôi là '+v+'.');Z('My father is '+a+'.','Bố tôi là '+v+'.');Z('I want to be '+a+'.','Tôi muốn trở thành '+v+'.');Z('She is '+a+'.','Cô ấy là '+v+'.')}
+ else if(t==='places'){P('at the '+en,'ở '+v);P('to the '+en,'đến '+v);Z("Let's go to the "+en+'.','Chúng ta đi đến '+v+' nhé.');Z('I am at the '+en+'.','Tôi đang ở '+v+'.');Z('Where is the '+en+'?',up1(v)+' ở đâu?')}
+ else if(t==='family'){const p=PL.has(en);P('my '+en,v+' của tôi');Z((p?'These are':'This is')+' my '+en+'.','Đây là '+v+' của tôi.');Z('I love my '+en+'.','Tôi yêu '+v+' của tôi.');Z('Where '+(p?'are':'is')+' my '+en+'?',up1(v)+' của tôi đâu?')}
+ else{const p=PL.has(en),u=UNC.has(en),c=!p&&!u,a=c?an(en):en,m=c?'một ':'',many=c?pl2(en):en;
+  P('my '+en,v+' của tôi');P('with my '+en,'với '+v+' của tôi');if(c){const n=2+(Math.random()*4|0);P(NUMW[n-1]+' '+pl2(en),VN[n]+' '+v)}
+  Z('I have '+a+'.','Tôi có '+m+v+'.');Z((p?'These are':'This is')+' my '+en+'.','Đây là '+v+' của tôi.');Z('Where '+(p?'are':'is')+' the '+en+'?',up1(v)+' ở đâu?');Z('I can see '+a+'.','Tôi nhìn thấy '+m+v+'.');Z('Look at the '+en+'!','Nhìn '+v+' kìa!');
+  if(FOODT.has(t)){Z('I want '+a+', please.','Cho tôi '+m+v+' nhé.');Z('I like '+many+'.','Tôi thích '+v+'.')}
+  if(ANIT.has(t))Z('I like '+many+'.','Tôi thích '+v+'.');
+  if(RIDE.has(en))Z('I go to school by '+en+'.','Tôi đi học bằng '+v+'.')}
+ return o;
+}
+function tyTopics(){const a=topics().map(t=>({id:t.id,vi:t.vi,ic:t.ic})).concat(BK.map(b=>({id:b.id,vi:b.vi,ic:b.ic})));if(S.tyAI.length)a.push({id:'ai',vi:'Câu mới (AI)',ic:'✨'});return a}
+const lvOf=en=>{const n=en.trim().split(/\s+/).length;return n===1?1:n<=3?2:3};
+function tyPool(strict){
+ const ids=tyTopics().map(t=>t.id),sel=S.tySel.filter(id=>ids.includes(id)),all=!sel.length,lv=+S.set.tyLvl;
+ const m=new Map(),add=(en,vi,l,t)=>{const k=en.toLowerCase();if((!strict||!lv||l===lv)&&!m.has(k))m.set(k,{en,vi,l,t})};
+ const wid=sel.filter(id=>!BKID.has(id)&&id!=='ai');
+ if(all||wid.length)for(const w of words(all?[]:wid))for(const [e,v,l] of tyGen(w))add(e,v,l,w.t);
+ for(const b of BK)if(all||sel.includes(b.id))for(const [e,v] of b.s)add(e,v,lvOf(e),b.id);
+ if(all||sel.includes('ai'))for(const x of S.tyAI)add(x.en,x.vi,lvOf(x.en),'ai');
+ return [...m.values()];
+}
+function tyTok(en){return en.trim().split(/\s+/).map(tok=>{const m=tok.match(/^([^A-Za-z0-9]*)(.*?)([^A-Za-z0-9]*)$/);const core=m[2].replace(/’/g,"'");return {pre:m[1],core,post:m[3],w:core.toLowerCase()}}).filter(t=>t.core)}
+const tyClean=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[đĐ]/g,'d').replace(/[’‘`]/g,"'").replace(/[.,!?;:"“”]/g,'').replace(/\s+/g,' ').replace(/^ /,'');
+let Y={tm:0,queue:[],p:[]};
+function tyStop(){clearInterval(Y.tm);Y.tm=0}
+function tyPick(p){const c=p.filter(x=>!Y.recent.includes(x.en)),l=c.length?c:p;
+ const wt=l.map(x=>{const b=S.ty[x.en];return b===undefined?20:(6-b)**2});let r=Math.random()*wt.reduce((a,b)=>a+b,0);
+ for(let i=0;i<l.length;i++){r-=wt[i];if(r<=0)return l[i]}return l[l.length-1]}
+function startType(){lastFn=startType;tyStop();
+ let p=tyPool(true);if(!p.length)p=tyPool(false);if(!p.length){S.tySel=[];p=tyPool(false)}
+ Y={p,n:0,len:+S.set.tyLen||20,ok:0,combo:0,kc:0,kw:0,t0:Date.now(),recent:[],queue:Y.queue||[],tm:0};
+ show('type');$('ypanel').hidden=true;tyOpts();Y.tm=setInterval(tyClock,1000);tyClock();nextY();
+}
+function tyClock(){const s=(Date.now()-Y.t0)/1000|0;$('ytime').textContent=(s/60|0)+':'+String(s%60).padStart(2,'0')}
+const tyAcc=()=>Y.kc+Y.kw?Math.round(Y.kc*100/(Y.kc+Y.kw)):100;
+function tyStats(){$('ycombo').textContent=Y.combo;$('yacc').textContent=tyAcc()+'%'}
+const tySay=slow=>{if(Y.cur)say(Y.cur.en,slow?0.6:S.set.rate,false)};
+const tyFocus=()=>{try{$('yin').focus({preventScroll:true})}catch(e){}};
+function nextY(){
+ if(Y.n>=Y.len){tyStop();const s=(Date.now()-Y.t0)/1000|0;return finish(`Gõ đúng ${Y.ok}/${Y.len} câu · chính xác ${tyAcc()}% · ${s/60|0} phút ${s%60} giây`,Y.ok)}
+ const x=Y.queue.length?Y.queue.shift():tyPick(Y.p);
+ Y.recent=[x.en,...Y.recent].slice(0,Math.max(0,Math.min(12,Y.p.length-1)));
+ Object.assign(Y,{cur:x,tk:tyTok(x.en),val:'',done:false,rev:false,hint:0,bad:0});
+ $('yin').value='';$('ycard').classList.remove('ok');$('ydone').textContent='';
+ $('yn').textContent='Câu '+(Y.n+1);$('ylen').textContent=' / '+Y.len;$('ybar').style.width=(Y.n/Y.len*100)+'%';
+ const tp=tyTopics().find(t=>t.id===x.t);$('ytag').textContent=(tp?tp.ic+' '+tp.vi+' · ':'')+['','Từ','Cụm từ','Câu'][x.l||3];
+ $('yvi').textContent=S.set.tyMode==='listen'?'🎧 Nghe và gõ lại':up1(x.vi);
+ $('knt').textContent='Bỏ qua ›';tyRender();tyStats();tyFocus();
+ if(S.set.tyMode!=='read')setTimeout(()=>tySay(),250);
+}
+function tyRender(){
+ const us=Y.val.split(' '),wi=us.length-1;
+ let h=Y.tk.map((t,i)=>{const u=us[i]||'',ul=u.toLowerCase();let s='';
+  for(let j=0;j<u.length;j++)s+=ul[j]===t.w[j]?esc(u[j]):`<span class="b">${esc(u[j])}</span>`;
+  if(i===wi&&!Y.done)s+='<i class="caret"></i>';
+  if(Y.rev&&ul!==t.w&&u.length<t.core.length)s+=`<span class="g">${esc(t.core.slice(u.length))}</span>`;
+  const cls=ul===t.w?'ok':(i===wi&&!Y.done)?'cur':'';
+  return `<span class="twr">${esc(t.pre)}<span class="tw ${cls}" style="--n:${t.core.length}">${s}</span>${esc(t.post)}</span>`}).join('');
+ if(us.length>Y.tk.length)h+=`<span class="twr"><span class="tw x">${esc(us.slice(Y.tk.length).join(' '))}${Y.done?'':'<i class="caret"></i>'}</span></span>`;
+ $('yline').innerHTML=h;
+}
+function tyKey(o,n){if(n.length!==o.length+1||!n.startsWith(o))return;const ch=n[n.length-1].toLowerCase();if(ch===' ')return;
+ const ws=n.toLowerCase().split(' '),wi=ws.length-1,ci=ws[wi].length-1,t=Y.tk[wi];
+ if(t&&t.w[ci]===ch)Y.kc++;else{Y.kw++;Y.bad++}tyStats()}
+function tyWin(){Y.done=true;Y.n++;const x=Y.cur,b=S.ty[x.en]||0;
+ if(!Y.rev){Y.ok++;Y.combo++;S.stars++;S.ty[x.en]=Math.min(5,b+(Y.bad+Y.hint<=1?1:0))}
+ else{Y.combo=0;S.ty[x.en]=Math.max(0,b-2)}
+ save();stars();tone(true);$('ycard').classList.add('ok');$('yvi').textContent=up1(x.vi);
+ $('ydone').textContent=(Y.rev?'Đã gõ xong':praise().trim())+' · Nhấn Enter để sang câu tiếp';
+ $('knt').textContent='Tiếp tục ›';tyRender();tyStats();setTimeout(()=>say(x.en,S.set.rate,false),350);
+}
+function tyCheck(){if(Y.val.trimEnd().toLowerCase()===Y.tk.map(t=>t.w).join(' '))tyWin()}
+function tySkip(){if(Y.done)return nextY();Y.n++;Y.combo=0;S.ty[Y.cur.en]=Math.max(0,(S.ty[Y.cur.en]||0)-1);save();nextY()}
+function tyRev(){if(Y.done||!Y.cur)return;Y.rev=true;Y.combo=0;$('yvi').textContent=up1(Y.cur.vi);tyRender();tyStats();tySay();tyFocus()}
+function tyRetry(){if(Y.done)return;Y.val='';$('yin').value='';tyRender();tyFocus()}
+function tyHint(){if(Y.done||!Y.cur)return;const tgt=Y.tk.map(t=>t.w).join(' '),orig=Y.tk.map(t=>t.core).join(' '),cur=Y.val.toLowerCase();
+ let i=0;while(i<cur.length&&cur[i]===tgt[i])i++;let n=i+1;if(tgt[i]===' ')n++;
+ Y.hint++;Y.val=orig.slice(0,n);$('yin').value=Y.val;tyRender();tyCheck();tyFocus()}
+$('yin').addEventListener('input',e=>{if(Y.done){e.target.value=Y.val;return}
+ const raw=e.target.value,c=tyClean(raw);if(c!==raw)e.target.value=c;tyKey(Y.val,c);Y.val=c;tyRender();tyCheck()});
+$('yin').addEventListener('keydown',e=>{if(e.isComposing)return;
+ if(e.key==='Enter'){e.preventDefault();if(Y.done)nextY();else{const l=$('yline');l.classList.remove('shake');void l.offsetWidth;l.classList.add('shake')}}
+ else if(e.key==='Tab'){e.preventDefault();tyHint()}});
+const KM={held:new Set(),seen:new Set(),other:false,fired:false};
+const kmReset=()=>{KM.held.clear();KM.seen.clear();KM.other=false;KM.fired=false};
+document.addEventListener('keydown',e=>{if(!$('type').classList.contains('on'))return;const k=e.key;
+ if(k==='Control'||k==='Alt'){KM.held.add(k);KM.seen.add(k);if(k==='Alt')e.preventDefault()}else if(KM.held.size)KM.other=true});
+document.addEventListener('keyup',e=>{if(!$('type').classList.contains('on'))return;const k=e.key;if(k!=='Control'&&k!=='Alt')return;
+ if(k==='Alt')e.preventDefault();
+ if(!KM.other&&!KM.fired&&KM.seen.size){KM.fired=true;if(KM.seen.size===2)tyRetry();else if(KM.seen.has('Control'))tySay();else tyRev()}
+ KM.held.delete(k);if(!KM.held.size)kmReset()});
+window.addEventListener('blur',kmReset);
+$('ksay').addEventListener('click',()=>{tySay();tyFocus()});
+$('kslow').addEventListener('click',()=>{tySay(true);tyFocus()});
+$('khint').addEventListener('click',tyHint);
+$('krev').addEventListener('click',tyRev);
+$('kre').addEventListener('click',tyRetry);
+$('knext').addEventListener('click',tySkip);
+const YL=[[0,'🔀 Trộn'],[1,'Từ đơn'],[2,'Cụm từ'],[3,'Câu']],YM=[['both','🔊 Nghe + xem tiếng Việt'],['listen','🎧 Chỉ nghe'],['read','👀 Chỉ xem tiếng Việt']];
+function tyOpts(){const sel=S.tySel;
+ $('ytopics').innerHTML=`<button class="chip ${sel.length?'':'sel'}" data-yt="*">🌈 Tất cả</button>`+tyTopics().map(t=>`<button class="chip ${sel.includes(t.id)?'sel':''}" data-yt="${t.id}">${t.ic} ${esc(t.vi)}</button>`).join('');
+ $('ylvl').innerHTML=YL.map(([v,n])=>`<button class="chip ${+S.set.tyLvl===v?'sel':''}" data-yl="${v}">${n}</button>`).join('');
+ $('ymode').innerHTML=YM.map(([v,n])=>`<button class="chip ${S.set.tyMode===v?'sel':''}" data-ym="${v}">${n}</button>`).join('');
+ $('ylens').innerHTML=[10,20,30,50].map(v=>`<button class="chip ${+S.set.tyLen===v?'sel':''}" data-yn="${v}">${v} câu</button>`).join('');
+ $('yai').hidden=!cap.s;
+}
+$('ypanel').addEventListener('click',e=>{const b=e.target.closest('[data-yt],[data-yl],[data-ym],[data-yn]');if(!b)return;const d=b.dataset;
+ if(d.yt){S.tySel=d.yt==='*'?[]:S.tySel.includes(d.yt)?S.tySel.filter(x=>x!==d.yt):[...S.tySel,d.yt]}
+ else if(d.yl!==undefined)S.set.tyLvl=+d.yl;else if(d.ym)S.set.tyMode=d.ym;else if(d.yn)S.set.tyLen=+d.yn;
+ save();tyOpts()});
+$('yopt').addEventListener('click',()=>{$('ypanel').hidden=!$('ypanel').hidden;tyOpts()});
+$('ygo').addEventListener('click',()=>startType());
+$('yai').addEventListener('click',async()=>{if(!cap.s||Y.aiBusy)return;Y.aiBusy=true;const b=$('yai');b.textContent='⏳ Đang tạo câu mới…';
+ const names=tyTopics().filter(t=>S.tySel.includes(t.id)&&t.id!=='ai').map(t=>t.vi).join(', ')||'đời sống hằng ngày';
+ const lv=+S.set.tyLvl,kind=lv===1?'single words':lv===2?'short phrases of 2-3 words':'short, simple, natural sentences of 4-9 words';
+ const avoid=S.tyAI.slice(-40).map(x=>x.en).join(' | ')||'none';let added=0;
+ try{const out=await cap.s(`Create 10 NEW English ${kind} for a Vietnamese beginner (CEFR A1) to practise listening and typing. Topics (in Vietnamese): ${names}. Use very common everyday words. No digits, no real people's names, no slang. Do not repeat: ${avoid}. Give a natural Vietnamese translation for each. Answer with JSON only: [{"en":"...","vi":"..."}]`,{modelTier:'quick',cache:false});
+  const m=(out.text||'').match(/\[[\s\S]*\]/),arr=m?JSON.parse(m[0]):[];
+  for(const x of arr){const en=String(x.en||'').trim(),vi=String(x.vi||'').trim().slice(0,140);
+   if(!en||!vi||en.length>90||!/^[A-Za-z][A-Za-z ,.'’!?-]*$/.test(en)||S.tyAI.some(y=>y.en.toLowerCase()===en.toLowerCase()))continue;
+   S.tyAI.push({en,vi});const it={en,vi,l:lvOf(en),t:'ai'};Y.queue.push(it);Y.p.push(it);added++}
+  S.tyAI=S.tyAI.slice(-300);save();
+  $('yaimsg').textContent=added?`Đã thêm ${added} câu mới. Các câu này sẽ ra ngay ở những câu tiếp theo và được lưu trong chủ đề “Câu mới (AI)”.`:'Chưa tạo được câu mới, thử lại sau nhé.';
+ }catch(e){$('yaimsg').textContent=e&&e.code==='rate_limited'?'Tạm thời đã hết lượt tạo câu, thử lại sau nhé.':'Chưa kết nối được để tạo câu mới.'}
+ b.textContent='✨ Thêm 10 câu mới bằng AI';Y.aiBusy=false;tyOpts()});
 
 /* type a sentence and listen */
 const SAMPLES=['Good morning!','Good night. Sweet dreams!','How are you? I am fine, thank you.','What is your name? My name is Bin.','I love you, Mommy.','I love you, Daddy.','Thank you!','You are welcome.','Please give me some water.','I am hungry.','Wash your hands, please.','Brush your teeth.','Time to sleep.',"Let's go to school!",'Look! A big red bus.','What color is it? It is blue.','How many apples? Three apples.','Can you help me, please?','I am sorry.','Bye bye! See you later!'];
